@@ -6,6 +6,12 @@ context: |
 
 rules:
   proposal:
-    - "Referencing tickets is optional; OpenSpec changes do not require a pre-existing ticket."
-    - "When a change addresses one or more tickets in `specifications/tickets/`, include a `Tickets` reference in `proposal.md` listing each ticket ID and relative link (e.g. `[2026-12-07-a3f9](../../../tickets/2026-12-07-bug-a3f9-slug.md)`)."
-    - "When linking tickets in a proposal, also update the referenced ticket files' frontmatter (`openspec_change` and `status: in-progress`)."
+    - "Referencing tickets is optional; OpenSpec changes do not require a
+      pre-existing ticket."
+    - "When a change addresses one or more tickets in `specifications/tickets/`,
+      include a `Tickets` reference in `proposal.md` listing each ticket ID and
+      relative link (e.g.
+      `[2026-12-07-a3f9](../../../tickets/2026-12-07-bug-a3f9-slug.md)`)."
+    - "When linking tickets in a proposal, also update the referenced ticket
+      files' frontmatter (`openspec_change` and `status: in-progress`)."
+skillsScope: project
