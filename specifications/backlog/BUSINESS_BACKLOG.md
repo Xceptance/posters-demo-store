@@ -26,6 +26,11 @@
   - **Backoffice — Checkout module**: new `Shipping Methods` submodule under a top-level `Checkout` module for administrators to manage available shipping options.
   - **Order model**: `Order` and `Cart` entities must store the selected shipping method name and cost.
   - **Localization**: method names and descriptions should support the existing locale system.
+- [ ] BUS-FEAT-12: Scheduled Product Launches — Support scheduling a specific date and time for products to go live. Before this launch timestamp, products must not be viewable or purchasable by storefront users, while administrators must be able to configure and preview them. This feature touches:
+  - **Storefront Catalog & Search**: exclude unlaunched products from search indexes, category listings, and suggestions.
+  - **Storefront PDP & Cart**: direct URL access to unlaunched product detail pages must be restricted/redirected, and the "Add to Cart" capability must be disabled (with backend validation rejecting premature cart additions).
+  - **Backoffice Catalog Module**: add a nullable `launchDate` date-time field to the product creation/editing form, and display launch status (e.g., "Live", "Scheduled [Date/Time]", "Draft") in product list tables.
+  - **Product model**: persist the scheduled launch timestamp in the product entity/schema.
 
 ## Improvements
 - [ ] BUS-IMPR-1: Localization of messages such as "this is a demo store", also the homepage message
