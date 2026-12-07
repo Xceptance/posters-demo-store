@@ -8,7 +8,7 @@ This project is organized into the following sub-projects:
 
 ### `specifications/`
 **The Definition of What to Build.** 
-Contains the OpenSpec workflows, design proposals, and the high-level business and technical backlogs. This acts as the central hub for product management and requirement engineering.
+Contains the OpenSpec workflows, design proposals, Git-native single-file ticket tracking (`specifications/tickets/`), and the legacy high-level business and technical backlogs. This acts as the central hub for product management and requirement engineering.
 
 ### `implementation/`
 **The Core Application.** 

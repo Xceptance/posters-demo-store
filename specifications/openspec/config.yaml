@@ -1,20 +1,11 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  Tech stack: Java 25, Spring Boot 4, Thymeleaf + HTMX, Bootstrap 5, H2 (JPA/Hibernate), Apache Lucene, Maven, WebMCP.
+  Ticket tracking: Project defects, features, improvements, and tasks are tracked as individual Markdown files in `specifications/tickets/` (`YYYY-MM-DD-<type>-<4char>-<kebab-slug>.md`; see `specifications/tickets/README.md`).
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  proposal:
+    - "Referencing tickets is optional; OpenSpec changes do not require a pre-existing ticket."
+    - "When a change addresses one or more tickets in `specifications/tickets/`, include a `Tickets` reference in `proposal.md` listing each ticket ID and relative link (e.g. `[2026-12-07-a3f9](../../../tickets/2026-12-07-bug-a3f9-slug.md)`)."
+    - "When linking tickets in a proposal, also update the referenced ticket files' frontmatter (`openspec_change` and `status: in-progress`)."
