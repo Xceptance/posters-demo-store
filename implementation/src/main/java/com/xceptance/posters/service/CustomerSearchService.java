@@ -34,7 +34,6 @@ import org.apache.lucene.document.Document;
 import org.apache.lucene.document.Field;
 import org.apache.lucene.document.LongPoint;
 import org.apache.lucene.document.NumericDocValuesField;
-import org.apache.lucene.document.StoredField;
 import org.apache.lucene.document.StringField;
 import org.apache.lucene.document.TextField;
 import org.apache.lucene.index.DirectoryReader;
@@ -463,11 +462,11 @@ public class CustomerSearchService
 
             for (int i = offset; i < end; i++)
             {
-                final Document doc = searcher.doc(hits[i].doc);
+                final Document doc = searcher.storedFields().document(hits[i].doc);
                 ids.add(UUID.fromString(doc.getField(FIELD_ID).stringValue()));
             }
 
-            return new CustomerSearchResult(topDocs.totalHits.value, ids);
+            return new CustomerSearchResult(topDocs.totalHits.value(), ids);
         }
         catch (final Exception e)
         {

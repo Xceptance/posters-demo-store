@@ -6,7 +6,7 @@ services:
     image: posters-demo-store:latest
     container_name: posters-demo-store
     ports:
-      - "8080:8080"
+      - "8088:8088"
       - "7091:7091"
     volumes:
       - ./db:/app/db

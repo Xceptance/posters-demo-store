@@ -35,7 +35,6 @@ import org.springframework.stereotype.Service;
 
 import com.xceptance.posters.config.PostersProperties;
 import com.xceptance.posters.repository.CatalogProductRepository;
-import com.xceptance.posters.service.LocalizedTextService;
 import com.xceptance.posters.entity.Product;
 
 /**
@@ -324,7 +323,7 @@ public class LuceneSearchService implements DisposableBean
             List<Integer> productIds = new ArrayList<>();
             for (ScoreDoc scoreDoc : topDocs.scoreDocs)
             {
-                Document doc = searcher.doc(scoreDoc.doc);
+                final Document doc = searcher.storedFields().document(scoreDoc.doc);
                 int productId = doc.getField(FIELD_PRODUCT_ID).numericValue().intValue();
                 productIds.add(productId);
             }

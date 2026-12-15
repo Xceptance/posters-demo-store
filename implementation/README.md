@@ -40,12 +40,12 @@ Posters is built with the following technologies:
 
 | Component | Technology |
 | --------- | ---------- |
-| Framework | [Spring Boot](https://spring.io/projects/spring-boot) 4.0.5    |
+| Framework | [Spring Boot](https://spring.io/projects/spring-boot) 4.2.0    |
 | Language | Java 25 |
 | Template Engine | [Thymeleaf](https://www.thymeleaf.org/) with Layout Dialect |
 | Database | [H2](https://www.h2database.com/) (file-based) |
 | ORM | JPA / Hibernate |
-| Search | [Apache Lucene](https://lucene.apache.org/) 9.1 |
+| Search | [Apache Lucene](https://lucene.apache.org/) 10.6.1 |
 | Build Tool | [Maven](https://maven.apache.org/) |
 | Password Hashing | jBCrypt |
 
@@ -119,7 +119,7 @@ docker build -t posters-demo-store .
 To run the container:
 
 ```bash
-docker run -p 8080:8080 -v ./db:/app/db -v ./log:/app/log posters-demo-store
+docker run -p 8088:8088 -v ./db:/app/db -v ./log:/app/log posters-demo-store
 ```
 
 #### Using Spring Boot Buildpacks (Alternative)
@@ -133,7 +133,7 @@ mvn spring-boot:build-image -Dspring-boot.build-image.imageName=posters-demo-sto
 
 ### Accessing the Application
 
-By default, the shop is available at [http://localhost:8080/](http://localhost:8080/).
+By default, the shop is available at [http://localhost:8088/](http://localhost:8088/).
 
 ### Default Customer
 
@@ -179,7 +179,7 @@ Configuration is managed via `src/main/resources/application.yml`. You can overr
 
 | Property | Default | Description |
 | -------- | ------- | ----------- |
-| `server.port` | `8080` | The HTTP port |
+| `server.port` | `8088` | The HTTP port |
 | `spring.datasource.url` | `jdbc:h2:file:./db/posters` | JDBC URL for the H2 database |
 | `spring.h2.console.enabled` | `true` | Enable the H2 web console |
 | `spring.h2.console.path` | `/h2-console` | Path to the H2 web console |
@@ -209,7 +209,7 @@ java -jar target/posters-demo-store-3.0.0-SNAPSHOT.jar \
 
 ## Viewing the Database
 
-Posters ships with the H2 web console enabled. While the application is running, navigate to [http://localhost:8080/h2-console](http://localhost:8080/h2-console) and use the following settings:
+Posters ships with the H2 web console enabled. While the application is running, navigate to [http://localhost:8088/h2-console](http://localhost:8088/h2-console) and use the following settings:
 
 | Setting | Value |
 | ------- | ----- |

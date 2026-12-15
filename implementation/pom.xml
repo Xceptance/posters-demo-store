@@ -7,7 +7,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.0.5</version>
+		<version>4.2.0</version>
 		<relativePath/>
 	</parent>
 
@@ -63,6 +63,7 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<java.version>21</java.version>
 		<copyright>Copyright (c) ${project.inceptionYear}-2024 ${project.organization.name}</copyright>
+		<lucene.version>10.6.1</lucene.version>
 	</properties>
 
 	<build>
@@ -83,7 +84,7 @@
 			<plugin>
 				<groupId>com.mycila</groupId>
 				<artifactId>license-maven-plugin</artifactId>
-				<version>4.2</version>
+				<version>5.1.2</version>
 				<configuration>
 					<header>src/build/resources/license-header.txt</header>
 					<properties>
@@ -102,7 +103,7 @@
 			<plugin>
 				<groupId>org.owasp</groupId>
 				<artifactId>dependency-check-maven</artifactId>
-				<version>12.1.0</version>
+				<version>13.1.0</version>
 				<configuration>
 					<failBuildOnCVSS>8.6</failBuildOnCVSS>
 				</configuration>
@@ -135,11 +136,9 @@
 
 
 		<!-- Thymeleaf Layout Dialect (for template inheritance) -->
-		<!-- Explicit 4.0.0: SB4-managed 3.4.0 uses Groovy 5.0.4 which has a known NPE -->
 		<dependency>
 			<groupId>nz.net.ultraq.thymeleaf</groupId>
 			<artifactId>thymeleaf-layout-dialect</artifactId>
-			<version>4.0.0</version>
 		</dependency>
 
 		<!-- Database -->
@@ -160,22 +159,22 @@
 		<dependency>
 			<groupId>org.apache.lucene</groupId>
 			<artifactId>lucene-core</artifactId>
-			<version>9.1.0</version>
+			<version>${lucene.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.lucene</groupId>
 			<artifactId>lucene-analysis-common</artifactId>
-			<version>9.1.0</version>
+			<version>${lucene.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.lucene</groupId>
 			<artifactId>lucene-queryparser</artifactId>
-			<version>9.1.0</version>
+			<version>${lucene.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.lucene</groupId>
 			<artifactId>lucene-analysis-kuromoji</artifactId>
-			<version>9.1.0</version>
+			<version>${lucene.version}</version>
 		</dependency>
 
 		<dependency>

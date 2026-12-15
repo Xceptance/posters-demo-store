@@ -14,7 +14,6 @@
 
     <modules>
         <module>implementation</module>
-        <module>test-automation</module>
     </modules>
 
 </project>

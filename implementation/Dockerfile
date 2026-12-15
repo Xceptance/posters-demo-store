@@ -22,7 +22,7 @@ COPY --from=build /app/target/posters-demo-store-*.jar app.jar
 
 ## Expose the internal port
 # Application
-EXPOSE 8080
+EXPOSE 8088
 # JMX
 EXPOSE 7091
 

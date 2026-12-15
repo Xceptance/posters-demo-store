@@ -18,7 +18,7 @@ public class CheckCsrf {
 
         // 1. Get login page to get CSRF token
         HttpRequest getLogin = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:8080/backoffice/login"))
+                .uri(URI.create("http://localhost:8088/backoffice/login"))
                 .GET()
                 .build();
         HttpResponse<String> loginRes = client.send(getLogin, HttpResponse.BodyHandlers.ofString());
@@ -45,7 +45,7 @@ public class CheckCsrf {
         // 2. Login
         String formData = "username=admin&password=admin&_csrf=" + csrfToken;
         HttpRequest postLogin = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:8080/backoffice/login"))
+                .uri(URI.create("http://localhost:8088/backoffice/login"))
                 .header("Content-Type", "application/x-www-form-urlencoded")
                 .POST(HttpRequest.BodyPublishers.ofString(formData))
                 .build();
@@ -53,7 +53,7 @@ public class CheckCsrf {
         
         // 3. Get customer list page
         HttpRequest getDashboard = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:8080/backoffice/customers/list"))
+                .uri(URI.create("http://localhost:8088/backoffice/customers/list"))
                 .GET()
                 .build();
         HttpResponse<String> dashRes = client.send(getDashboard, HttpResponse.BodyHandlers.ofString());
