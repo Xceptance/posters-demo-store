@@ -9,6 +9,7 @@
     <!-- CSRF Token for JavaScript and HTMX -->
     <meta name="_csrf" th:content="${_csrf.token}"/>
     <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <meta name="htmx-config" content='{"noSwap": [204, 304, "4xx", "5xx"]}'/>
     
     <link th:href="@{/assets/css/backoffice-fonts.css}" rel="stylesheet">
     <link th:href="@{/assets/css/backoffice.css}" rel="stylesheet">
@@ -19,11 +20,11 @@
     <!-- HTMX CSRF Configuration (must be after HTMX is loaded) -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            document.body.addEventListener('htmx:configRequest', function(evt) {
+            document.body.addEventListener('htmx:config:request', function(evt) {
                 const token = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
                 const header = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content');
                 if (token && header) {
-                    evt.detail.headers[header] = token;
+                    evt.detail.ctx.request.headers[header] = token;
                 }
             });
         });

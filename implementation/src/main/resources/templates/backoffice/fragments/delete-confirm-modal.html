@@ -13,7 +13,7 @@
             <form method="post" th:hx-delete="${deleteUrl}"
                   th:hx-target="${hxTarget}"
                   hx-swap="outerHTML"
-                  hx-on::after-request="if(event.detail.successful) bootstrap.Modal.getInstance(document.getElementById('deleteConfirmModal')).hide()">
+                  hx-on::after:request="if(ctx.response.raw.ok) bootstrap.Modal.getInstance(document.getElementById('deleteConfirmModal')).hide()">
                 <div class="modal-body">
                     <p th:utext="${message}">Are you sure?</p>
                 </div>

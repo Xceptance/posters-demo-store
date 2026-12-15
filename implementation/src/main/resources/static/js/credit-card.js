@@ -377,7 +377,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', initCreditCard);
-    document.addEventListener('htmx:load', initCreditCard);
+    document.addEventListener('htmx:after:process', initCreditCard);
 
     // Auto-init if the form is already in the DOM (e.g., when injected dynamically via HTMX)
     if (document.readyState !== 'loading') {

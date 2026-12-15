@@ -8,7 +8,7 @@
             <form method="post" th:hx-post="${address != null} ? @{/backoffice/customers/{id}/addresses/{addressId}/edit(id=${customer.id}, addressId=${address?.id})} : @{/backoffice/customers/{id}/addresses/new(id=${customer.id})}" 
                   hx-target="#address-list-container" 
                   hx-swap="outerHTML"
-                  hx-on::after-request="if(event.detail.successful) bootstrap.Modal.getInstance(document.getElementById('addressFormModal')).hide()">
+                  hx-on::after:request="if(ctx.response.raw.ok) bootstrap.Modal.getInstance(document.getElementById('addressFormModal')).hide()">
                 <div class="modal-body">
                     <div class="row g-3 mb-3">
                         <div class="col-md-12">

@@ -8,7 +8,7 @@
             <form id="payment-form" method="post" th:hx-post="@{/backoffice/customers/{id}/credit-cards/new(id=${customer.id})}" 
                   hx-target="#credit-card-list-container" 
                   hx-swap="outerHTML"
-                  hx-on::after-request="if(event.detail.successful) bootstrap.Modal.getInstance(document.getElementById('creditCardFormModal')).hide()">
+                  hx-on::after:request="if(ctx.response.raw.ok) bootstrap.Modal.getInstance(document.getElementById('creditCardFormModal')).hide()">
                 <div class="modal-body">
                     <link rel="stylesheet" th:href="@{/assets/css/credit-card.css}"/>
                     

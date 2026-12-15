@@ -11,6 +11,7 @@
     <!-- CSRF Token for JavaScript and HTMX -->
     <meta name="_csrf" th:content="${_csrf.token}"/>
     <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <meta name="htmx-config" content='{"noSwap": [204, 304, "4xx", "5xx"]}'/>
     <meta charset="utf-8"/>
 
     <!-- Bootstrap Icons -->
@@ -34,11 +35,11 @@
         // Configure HTMX to include CSRF token in all requests
         // Wait for DOM to be ready before attaching event listener
         document.addEventListener('DOMContentLoaded', function() {
-            document.body.addEventListener('htmx:configRequest', function(evt) {
+            document.body.addEventListener('htmx:config:request', function(evt) {
                 const token = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
                 const header = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content');
                 if (token && header) {
-                    evt.detail.headers[header] = token;
+                    evt.detail.ctx.request.headers[header] = token;
                 }
             });
         });
@@ -187,9 +188,10 @@
             var offcanvasEl = document.getElementById('miniCartOffcanvas');
             
             if (miniCartContent && offcanvasEl) {
-                miniCartContent.addEventListener('htmx:afterSwap', function(e) {
-                    var path = e.detail.requestConfig ? e.detail.requestConfig.path : '';
-                    if (path.indexOf('addToCartSlider') !== -1) {
+                document.body.addEventListener('htmx:after:swap', function(e) {
+                    var ctx = e.detail && e.detail.ctx;
+                    var path = ctx && ctx.request ? ctx.request.action : '';
+                    if (ctx && ctx.target === miniCartContent && path.indexOf('addToCartSlider') !== -1) {
                         var oc = bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl);
                         oc.show();
                         if (miniCartTimeout) clearTimeout(miniCartTimeout);
@@ -203,22 +205,30 @@
             }
 
             // Intercept htmx:confirm to show Bootstrap modal instead of native confirm()
-            // Only intercept when hx-confirm is set (detail.question is non-empty)
+            // Only intercept when hx-confirm is set (ctx.confirm is non-empty)
             document.body.addEventListener('htmx:confirm', function(e) {
-                if (!e.detail.question) return;  // no hx-confirm attr → let request proceed
+                var question = e.detail && e.detail.ctx ? e.detail.ctx.confirm : '';
+                if (!question) return;  // no hx-confirm attr → let request proceed
                 e.preventDefault();
                 var modalEl = document.getElementById('confirmModal');
                 var bodyEl = document.getElementById('confirmModalBody');
                 var yesBtn = document.getElementById('confirmModalYes');
-                bodyEl.textContent = e.detail.question;
+                bodyEl.textContent = question;
                 var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                var confirmed = false;
                 // Remove any old click handler
                 var newYes = yesBtn.cloneNode(true);
                 yesBtn.parentNode.replaceChild(newYes, yesBtn);
                 newYes.addEventListener('click', function() {
+                    confirmed = true;
                     modal.hide();
-                    e.detail.issueRequest(true);
+                    e.detail.issueRequest();
                 });
+                modalEl.addEventListener('hidden.bs.modal', function() {
+                    if (!confirmed && e.detail.dropRequest) {
+                        e.detail.dropRequest();
+                    }
+                }, { once: true });
                 modal.show();
             });
         })();

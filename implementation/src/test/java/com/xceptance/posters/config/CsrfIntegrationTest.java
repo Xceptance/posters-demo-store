@@ -206,7 +206,7 @@ class CsrfIntegrationTest
         /**
          * HTMX-style cart update POST with valid CSRF token (via header)
          * proceeds to controller. Token sent as X-CSRF-TOKEN header
-         * mimics the htmx:configRequest event listener behavior.
+         * mimics the htmx:config:request event listener behavior.
          * The controller may redirect if cart is empty, which is expected.
          *
          * <p>Note: In test context, the controller may throw a template
