@@ -1,5 +1,5 @@
 ---
-name: testmanagement-sbtm-session
+name: sbtm-session
 description: Act as an AI copilot during an SBTM exploratory test session, automatically tracking time and logging observations.
 license: MIT
 metadata:
@@ -7,9 +7,9 @@ metadata:
   version: "1.0"
 ---
 
-# SBTM Session Copilot Workflow
+# SBTM Session Copilot
 
-Follow these instructions when the user invokes the `/sbtm-session` workflow to execute a charter.
+Follow these instructions when the user invokes `/sbtm-session` to execute a charter.
 
 1. **Initialize Session:**
    - Ask the user which Charter they want to execute.

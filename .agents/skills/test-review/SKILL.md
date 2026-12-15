@@ -1,5 +1,5 @@
 ---
-name: testmanagement-review-tests
+name: test-review
 description: Identify, review, and validate existing test cases.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   version: "1.0"
 ---
 
-# Test Review Workflow
+# Test Review
 
 Follow these instructions when the user wants to review test cases (e.g. from Draft to To Be Reviewed or Active) via `/test-review`.
 

@@ -1,5 +1,5 @@
 ---
-name: testmanagement-automate-tests
+name: test-automate
 description: Automatically identify, review, scaffold, or verify automated tests using the Neodymium AI framework.
 license: MIT
 metadata:
@@ -7,9 +7,9 @@ metadata:
   version: "1.0"
 ---
 
-# Test Automation Workflow
+# Test Automation
 
-Follow these instructions when the user wants to review, scaffold, or verify automated tests via the `/test-automate` workflow.
+Follow these instructions when the user wants to review, scaffold, or verify automated tests via `/test-automate`.
 
 Engage the user to choose one of the three primary modes: **Review Suitability**, **Implement Automation**, or **Verify Automation**.
 

@@ -1,5 +1,5 @@
 ---
-name: testmanagement-sbtm-review
+name: sbtm-review
 description: Facilitate the SBTM Debriefing phase (PROOF) and groom the test backlog.
 license: MIT
 metadata:
@@ -7,9 +7,9 @@ metadata:
   version: "1.0"
 ---
 
-# SBTM Debrief & Review Workflow
+# SBTM Debrief & Review
 
-Follow these instructions when the user invokes the `/sbtm-review` workflow to debrief a completed session.
+Follow these instructions when the user invokes `/sbtm-review` to debrief a completed session.
 
 1. **Select Session:** Ask the user which Session Report they want to review. Read the report from `test-management/sbtm/[coverage-area]/sessions/`.
 2. **Conduct the PROOF Debrief:** Act as a Senior QA Mentor and walk the user through the PROOF framework as defined in `test-management/sbtm/GUIDELINES.md`:

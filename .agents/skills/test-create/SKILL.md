@@ -1,5 +1,5 @@
 ---
-name: testmanagement-create-tests
+name: test-create
 description: Generate and scaffold new manual functional test cases.
 license: MIT
 metadata:
@@ -7,9 +7,9 @@ metadata:
   version: "1.0"
 ---
 
-# Test Creation Workflow
+# Test Creation
 
-Follow these instructions when the user wants to create a new manual functional test case through the `/test-create` workflow.
+Follow these instructions when the user wants to create a new manual functional test case via `/test-create`.
 
 Ask the user if they want to execute a **Light Flow** or a **Standard Flow** when this skill is invoked.
 

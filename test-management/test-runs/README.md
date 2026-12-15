@@ -37,7 +37,7 @@ You must NEVER execute a test by directly modifying the file in `test-management
 7. When all tests are done, generate an `execution-report.md` (use `TEMPLATE_EXECUTION_REPORT.md`) as the final deliverable.
 
 > [!TIP]
-> Use the `/test-execute` AI workflow to automate test case tracking, immutability generation, finding capture, and statistics calculation. Ask the AI: "Let's plan a new test run for Checkout".
+> Use the `/test-execute` AI skill to automate test case tracking, immutability generation, finding capture, and statistics calculation. Ask the AI: "Let's plan a new test run for Checkout".
 
 ## 4. Templates
 

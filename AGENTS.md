@@ -3,7 +3,7 @@
 ## General
 - **Confirm First:** Never implement without user confirmation.
 - **Java First:** Prefer Java for scripting/agent tasks over Python/Bash, unless standard Unix tooling.
-- **Workflow:** Check `specifications/openspec/changes/` for active changes and delta specs before implementing. Use `/opsx-*` workflows.
+- **Workflow:** Check `specifications/openspec/changes/` for active changes and delta specs before implementing. Use `/openspec-*` skills.
 - **Ticket Tracking (`specifications/tickets/`):** Defects, features, improvements, and tasks live as individual Markdown files in `specifications/tickets/` (`YYYY-MM-DD-<type>-<4char>-<kebab-slug>.md`; see `specifications/tickets/README.md` and the `ticket-management` skill). Store screenshots or large pasted files in `specifications/tickets/assets/<ticket-stem>/` (never inline base64). Never create a shared `INDEX.md` or move closed tickets into subfolders. OpenSpec links are optional; when archiving a change or completing a direct fix, update linked tickets to `status: done`.
 
 ## Coding Standards
@@ -14,7 +14,7 @@
 - **Strict Java:** Aggressive `final` modifiers (variables, args, methods, fields). NO inline FQCNs; use explicit top imports. Unused imports and variables are strictly prohibited (completely out of the question).
 
 ## UI Standards
-- **Backoffice UI:** Strictly follow `.agent/guides/backoffice-ui-patterns.md` when building or updating backoffice templates.
+- **Backoffice UI:** Strictly follow `.agents/guides/backoffice-ui-patterns.md` when building or updating backoffice templates.
 
 
 ## Dependencies & Git

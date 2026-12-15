@@ -29,7 +29,7 @@ Contains load generation scripts and performance test scenarios (e.g., XLT tests
 
 ## AI Agent Ecosystem
 
-This repository includes an `.agent/` folder at the root, which houses specialized AI skills and workflows that operate across these sub-projects. The AI can pull specifications, generate code, scaffold test cases, and act as a copilot during your test sessions.
+This repository includes an `.agents/` folder at the root, which houses specialized AI skills and guides that operate across these sub-projects. The AI can pull specifications, generate code, scaffold test cases, and act as a copilot during your test sessions.
 
 ---
 *Copyright 2013-2026 Xceptance Software Technologies GmbH*

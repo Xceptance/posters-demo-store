@@ -1,5 +1,5 @@
 ---
-name: testmanagement-execute-tests
+name: test-execute
 description: Execute a manual functional test case, updating its status dynamically and managing the test session immutability.
 license: MIT
 metadata:
@@ -7,9 +7,9 @@ metadata:
   version: "2.0"
 ---
 
-# Test Execution Workflow
+# Test Execution
 
-Follow these instructions when the user wants to execute test cases or plan a new test run session through the `/test-execute` workflow.
+Follow these instructions when the user wants to execute test cases or plan a new test run session via `/test-execute` (see `test-management/test-runs/README.md` for protocol details).
 
 ## If the User wants to PLAN a new test run:
 

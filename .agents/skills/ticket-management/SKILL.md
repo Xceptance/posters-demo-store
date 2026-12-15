@@ -86,7 +86,7 @@ Manage Git-native, single-file tickets under `specifications/tickets/` using chr
 
 1. When the user decides to plan or implement a ticket using OpenSpec:
    - Read the ticket file and inspect any linked files under `specifications/tickets/assets/<ticket-stem>/`.
-   - Follow the existing `openspec-propose` or `openspec-new-change` workflow **without modifying any files under `.agent/skills/openspec*` or `.agents/skills/openspec*`**.
+   - Follow the existing `openspec-propose` or `openspec-new-change` workflow **without modifying any files under `.agents/skills/openspec*`**.
 2. Cross-link bidirectionally:
    - Ensure `specifications/openspec/changes/<change-name>/proposal.md` cites the ticket ID and relative path:
      `Addresses: [YYYY-MM-DD-xxxx](../../../tickets/YYYY-MM-DD-<type>-xxxx-<slug>.md)`
@@ -102,4 +102,4 @@ Manage Git-native, single-file tickets under `specifications/tickets/` using chr
 - **Never** move tickets into `open/`, `closed/`, or type subdirectories.
 - **Never** embed base64 images or binary blobs inside `.md` files.
 - **Never** create an empty `specifications/tickets/assets/` folder when a ticket has no external attachments.
-- **Never** modify `.agent/skills/openspec*` or `.agents/skills/openspec*` files.
+- **Never** modify `.agents/skills/openspec*` files.

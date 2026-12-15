@@ -1,5 +1,5 @@
 ---
-name: testmanagement-update-tests
+name: test-update
 description: Update existing manual test cases for minor adjustments, style updates, or simple workflow tweaks.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   version: "1.0"
 ---
 
-# Test Update Workflow
+# Test Update
 
 Follow these instructions when the user wants to make small-scale adjustments to an existing test case via `/test-update`.
 

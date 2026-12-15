@@ -17,7 +17,7 @@ SBTM uses Timebox Metrics to understand how testing effort is being spent. **Do 
    - *Smooth Session:* 70/15/15
    - *Buggy Session:* 30/60/10
    - *Admin Hell Session:* 20/10/70
-2. **AI Copilot Automation:** If you use the `/sbtm-session` workflow, the AI copilot will automatically calculate the T/B/S percentages based on the timestamps and content of your conversation, bringing your mental overhead to zero.
+2. **AI Copilot Automation:** If you use the `/sbtm-session` skill, the AI copilot will automatically calculate the T/B/S percentages based on the timestamps and content of your conversation, bringing your mental overhead to zero.
 
 ## 2. The Debriefing Phase (PROOF)
 
