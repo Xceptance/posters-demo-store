@@ -26,6 +26,7 @@ Manage Git-native, single-file tickets under `specifications/tickets/` using chr
   - `area`: `business` | `technical` (optional)
   - `status`: `open` | `triaged` | `in-progress` | `blocked` | `done` | `cancelled`
   - `priority`: `critical` | `high` | `medium` | `low`
+  - `difficulty`: `trivial` | `easy` | `medium` | `hard` | `very-hard` (optional — user's perceived complexity)
   - `created`: `YYYY-MM-DD`
   - `openspec_change`: `""` or `<change-name>` (optional)
   - `specs`: `[]` or `[capability, ...]` (optional)
@@ -37,7 +38,7 @@ Manage Git-native, single-file tickets under `specifications/tickets/` using chr
 ## 1. Create a Ticket
 
 1. **Infer first & check duplicates:**
-   - Derive title, `type` (`bug`, `feat`, `impr`, `task`, or `epic`), optional `area` (`business` or `technical`), `priority` (`critical`, `high`, `medium`, `low`; default `medium`), `specs`, `tags`, and affected code/files from the user's message, screenshots/logs, and a quick read-only codebase inspection.
+   - Derive title, `type` (`bug`, `feat`, `impr`, `task`, or `epic`), optional `area` (`business` or `technical`), `priority` (`critical`, `high`, `medium`, `low`; default `medium`), optional `difficulty` (`trivial`, `easy`, `medium`, `hard`, or `very-hard` — how complicated the user thinks the topic is; omit or leave `medium` when unassessed), `specs`, `tags`, and affected code/files from the user's message, screenshots/logs, and a quick read-only codebase inspection.
    - Scan existing `specifications/tickets/*.md` (excluding `README.md` and `TEMPLATE.md`) for potential duplicates or related tickets.
 2. **Check minimum intel by type:**
    - **`bug`:** Actual vs. expected behavior, reproduction steps (screen, role, data/environment), and optional screenshot/error log.
@@ -68,15 +69,15 @@ Manage Git-native, single-file tickets under `specifications/tickets/` using chr
 ## 2. List & Filter Tickets
 
 1. Scan `specifications/tickets/*.md` while **explicitly excluding `specifications/tickets/README.md` and `specifications/tickets/TEMPLATE.md`** (e.g. `rg -n '^status:' specifications/tickets/ -g '!README.md' -g '!TEMPLATE.md'`).
-2. Filter in memory or via `rg` by frontmatter attributes (`status`, `type`, `priority`, `area`, `openspec_change`, `specs`, `tags`).
-3. Present results in a concise Markdown table sorted chronologically (or by priority when requested), with columns such as `ID`, `Type`, `Priority`, `Status`, `Title`, and clickable `file://` links.
+2. Filter in memory or via `rg` by frontmatter attributes (`status`, `type`, `priority`, `difficulty`, `area`, `openspec_change`, `specs`, `tags`).
+3. Present results in a concise Markdown table sorted chronologically (or by priority when requested), with columns such as `ID`, `Type`, `Priority`, `Difficulty`, `Status`, `Title`, and clickable `file://` links.
 
 ---
 
 ## 3. Triage / Update / Close a Ticket
 
 1. Read the target ticket file in `specifications/tickets/`.
-2. Update YAML frontmatter fields (`status`, `priority`, `type`, `area`, `openspec_change`, `specs`, `related`, `tags`) **in place**.
+2. Update YAML frontmatter fields (`status`, `priority`, `difficulty`, `type`, `area`, `openspec_change`, `specs`, `related`, `tags`) **in place**.
 3. **Never rename or move the file** when changing `status` or reclassifying `type` (keeping paths immutable preserves all links from OpenSpec and commit messages).
 4. When closing a ticket (`status: done` or `status: cancelled`), add brief resolution notes, verification summary, or commit/PR references under `## Notes & References`.
 

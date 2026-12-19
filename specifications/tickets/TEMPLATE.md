@@ -4,6 +4,7 @@ type: bug              # bug | feat | impr | task | epic
 area: business         # business | technical (optional)
 status: open           # open | triaged | in-progress | blocked | done | cancelled
 priority: medium       # critical | high | medium | low
+difficulty: medium     # trivial | easy | medium | hard | very-hard (optional: perceived complexity)
 created: YYYY-MM-DD
 openspec_change: ""    # optional: OpenSpec change name when planned via OpenSpec
 specs: []              # optional: related specifications/openspec/specs/<capability> names

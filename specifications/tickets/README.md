@@ -45,6 +45,7 @@ Copy [`TEMPLATE.md`](TEMPLATE.md) when creating a ticket.
 | `area` | `business` \| `technical` | Optional domain classification |
 | `status` | `open` \| `triaged` \| `in-progress` \| `blocked` \| `done` \| `cancelled` | Lifecycle state |
 | `priority` | `critical` \| `high` \| `medium` \| `low` | Triage priority |
+| `difficulty` | `trivial` \| `easy` \| `medium` \| `hard` \| `very-hard` | Optional; how complicated the topic is perceived to be |
 | `created` | `YYYY-MM-DD` | Creation date |
 | `openspec_change` | `""` or `<change-name>` | Optional OpenSpec change name |
 | `specs` | `[]` or `[capability, ...]` | Optional `specifications/openspec/specs/<capability>` names |
@@ -97,8 +98,9 @@ Exclude `README.md` and `TEMPLATE.md` when querying `specifications/tickets/*.md
 # List all open or in-progress tickets
 rg -n '^status:\s*(open|triaged|in-progress|blocked)\b' specifications/tickets/ -g '!README.md' -g '!TEMPLATE.md'
 
-# Filter by priority or type
+# Filter by priority, difficulty, or type
 rg -n '^priority:\s*(critical|high)\b' specifications/tickets/ -g '!README.md' -g '!TEMPLATE.md'
+rg -n '^difficulty:\s*(hard|very-hard)\b' specifications/tickets/ -g '!README.md' -g '!TEMPLATE.md'
 rg -n '^type:\s*bug\b' specifications/tickets/ -g '!README.md' -g '!TEMPLATE.md'
 
 # Find tickets linked to an OpenSpec change
