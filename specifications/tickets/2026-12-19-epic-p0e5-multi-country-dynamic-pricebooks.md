@@ -3,12 +3,12 @@ id: 2026-12-19-p0e5
 type: epic
 area: business
 status: open
-priority: medium
+priority: high
 difficulty: very-hard
 created: 2026-12-19
 openspec_change: ""
 specs: [storefront, shopping-cart]
-related: [2026-12-19-snc3, 2026-12-19-ot9k]
+related: [2026-12-19-snc3, 2026-12-19-ot9k, 2026-12-19-pvxb, 2026-12-19-nt4v]
 tags: [pricing, pricebooks, promotions, storefront, cart, orders, localization]
 ---
 
@@ -39,3 +39,4 @@ We want to introduce or refine a **pricebook system** where each country/site ha
   - Clarify precedence when multiple pricebooks could apply simultaneously (e.g., priority/stacking rules vs. best-price wins) and how pricebooks interact with the discount engine (`2026-12-19-snc3`).
   - Consider how minimum/starting prices ("from $X") on product tiles, search, and filters reflect active or dynamic pricebooks and currency formatting (including zero-decimal currencies like JPY).
   - Think about future Backoffice authoring needs for managing pricebooks, timeframes, quantity tiers, and localized messages (`2026-12-19-ot9k`).
+  - **Scope Boundary:** This epic owns the pricebook data model, resolution engine, and storefront/cart/order integration; the Backoffice authoring UI is tracked separately in `2026-12-19-pvxb` (using soft references and Review Board checks from `2026-12-19-nt4v`).

@@ -3,7 +3,7 @@ id: 2026-12-19-qnm2
 type: impr
 area: technical
 status: open
-priority: medium
+priority: low
 difficulty: very-hard
 created: 2026-12-19
 openspec_change: ""

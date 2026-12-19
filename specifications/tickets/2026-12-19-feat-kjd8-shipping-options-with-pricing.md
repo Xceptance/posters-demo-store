@@ -3,7 +3,7 @@ id: 2026-12-19-kjd8
 type: feat
 area: business
 status: open
-priority: medium
+priority: high
 difficulty: medium
 created: 2026-12-19
 openspec_change: ""

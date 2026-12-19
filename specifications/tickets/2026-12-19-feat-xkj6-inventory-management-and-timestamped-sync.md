@@ -8,7 +8,7 @@ difficulty: hard
 created: 2026-12-19
 openspec_change: ""
 specs: [storefront, shopping-cart]
-related: [2026-12-19-y8wk, 2026-12-19-snc3]
+related: [2026-12-19-y8wk, 2026-12-19-snc3, 2026-12-19-0v2e, 2026-12-19-nt4v]
 tags: [inventory, stock, concurrency, warehouse-sync, storefront, cart, checkout]
 ---
 
@@ -39,3 +39,4 @@ We need full **inventory enforcement and availability display** that is **safe u
   - Think carefully through the **08:40 snapshot imported at 09:00** scenario: how do you distinguish physical warehouse count at time *T* from orders/allocations recorded between *T* and *now*, and what about cancellations or out-of-order updates?
   - Decide on the reservation/deduction lifecycle (e.g., check on add-to-cart vs. short reservation vs. atomic check-and-decrement at order placement, and handling abandoned carts).
   - Consider how inventory interacts with bundles/sets (`2026-12-19-y8wk`) and clustered/multi-node execution (`2026-12-19-qnm2`).
+  - **Scope Boundary:** This ticket owns the inventory domain model, concurrency-safe reservation/deduction logic, timestamped warehouse sync, and storefront availability; the Backoffice inventory UI is tracked separately in `2026-12-19-0v2e` (using soft references and Review Board checks from `2026-12-19-nt4v`).

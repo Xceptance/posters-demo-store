@@ -3,7 +3,7 @@ id: 2026-12-19-r1lc
 type: feat
 area: business
 status: open
-priority: medium
+priority: high
 difficulty: hard
 created: 2026-12-19
 openspec_change: ""

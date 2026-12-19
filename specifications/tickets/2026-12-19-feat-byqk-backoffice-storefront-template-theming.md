@@ -3,7 +3,7 @@ id: 2026-12-19-byqk
 type: feat
 area: business
 status: open
-priority: medium
+priority: low
 difficulty: hard
 created: 2026-12-19
 openspec_change: ""

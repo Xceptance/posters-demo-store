@@ -8,7 +8,7 @@ difficulty: very-hard
 created: 2026-12-19
 openspec_change: ""
 specs: [storefront, shopping-cart, backoffice-layout]
-related: [2026-12-19-ot9k]
+related: [2026-12-19-ot9k, 2026-12-19-54vk, 2026-12-19-nt4v]
 tags: [discounts, promotions, coupons, pricing, cart, checkout, backoffice, storefront]
 ---
 
@@ -42,3 +42,4 @@ We need a **flexible discount engine** that lets the business define promotional
     - What happens when a cart is modified mid-checkout (e.g., dropping below a minimum threshold or adding an excluded product) or when a free gift item goes out of stock.
     - Ensuring a customer-facing discount name/label is localized and Backoffice-editable (tying into `2026-12-19-ot9k`).
   - Consider breaking the epic into clean OpenSpec phases—for example: core rule evaluation & domain model, storefront cart/checkout/order integration, and Backoffice authoring UI.
+  - **Scope Boundary:** This epic owns the promotion/discount rules engine and storefront cart/checkout/order integration; the Backoffice authoring UI is tracked separately in `2026-12-19-54vk` (using soft references and Review Board checks from `2026-12-19-nt4v`).

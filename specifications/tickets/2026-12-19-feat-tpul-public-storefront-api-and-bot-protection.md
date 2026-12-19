@@ -3,7 +3,7 @@ id: 2026-12-19-tpul
 type: feat
 area: technical
 status: open
-priority: medium
+priority: low
 difficulty: hard
 created: 2026-12-19
 openspec_change: ""

@@ -3,7 +3,7 @@ id: 2026-12-19-tpra
 type: feat
 area: technical
 status: open
-priority: medium
+priority: high
 difficulty: hard
 created: 2026-12-19
 openspec_change: ""

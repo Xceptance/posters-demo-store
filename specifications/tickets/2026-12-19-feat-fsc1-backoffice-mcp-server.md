@@ -3,7 +3,7 @@ id: 2026-12-19-fsc1
 type: feat
 area: technical
 status: open
-priority: medium
+priority: low
 difficulty: medium
 created: 2026-12-19
 openspec_change: ""

@@ -1,14 +1,14 @@
 ---
 id: 2026-12-19-tt2t
-type: feat
+type: epic
 area: business
 status: open
-priority: medium
+priority: high
 difficulty: hard
 created: 2026-12-19
 openspec_change: ""
 specs: [storefront]
-related: [2026-12-19-tpra, 2026-12-19-ct40, 2026-12-19-y8wk, 2026-12-19-phqq]
+related: [2026-12-19-tpra, 2026-12-19-ct40, 2026-12-19-y8wk, 2026-12-19-phqq, 2026-12-19-bswa, 2026-12-19-nt4v]
 tags: [catalog, ai-content, ai-images, product-data, multi-category, localization]
 ---
 
@@ -42,3 +42,4 @@ All catalog data and product/category visuals should be created with AI, keeping
   - Keep storefront-delivered image sizes web-friendly while preserving the large master originals cleanly for future cropping/re-export.
   - Plan a consistent multi-shot formula per product (for instance: clean front studio shot as primary for PLP, plus secondary lifestyle/angle and texture/detail shots for PLP hover and PDP galleries) while keeping all shots visually consistent for the same item.
   - Check how products currently reference images (single image fields vs. a multi-image collection/ordering) so PLP and PDP improvements can consume multiple images cleanly.
+  - Keep the **legacy poster demo data** available alongside the new multi-vertical demo catalog so existing tests and demos continue to work cleanly while new multi-vertical presets—including a few deliberate incomplete/dangling references to showcase the Configuration Review Board (`2026-12-19-nt4v`)—can be seeded and reset repeatably.

@@ -3,7 +3,7 @@ id: 2026-12-19-ct40
 type: impr
 area: technical
 status: open
-priority: medium
+priority: high
 difficulty: hard
 created: 2026-12-19
 openspec_change: ""

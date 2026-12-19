@@ -3,7 +3,7 @@ id: 2026-12-19-y8wk
 type: feat
 area: business
 status: open
-priority: medium
+priority: high
 difficulty: very-hard
 created: 2026-12-19
 openspec_change: ""
