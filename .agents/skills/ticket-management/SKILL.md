@@ -45,8 +45,9 @@ Manage Git-native, single-file tickets under `specifications/tickets/` using chr
    - **`feat` / `impr`:** Problem/goal (who & why), concrete acceptance criteria, and key constraints or out-of-scope boundaries.
    - **`task` / `epic`:** Objective, scope, and completion criteria.
 3. **Ask only for genuine gaps (adaptive intake):**
+   - When the user's message does not already make the scope clear (especially for `feat`, `impr`, `task`, and `epic`), ask whether this should be a **business ticket** (problem, goal, and outcome-focused acceptance criteria without technical design) or a **full-fledged idea with technical details** (including affected components, constraints, implementation notes, and API/data considerations). Adjust the ticket depth and `area` (`business` or `technical`) to match.
    - If enough detail is already provided (or inferable from context), skip asking and move straight to drafting.
-   - If critical intel is missing, ask **at most 1 short round of 1–3 focused questions** — never ask for metadata the agent can infer (`type`, `area`, `tags`, `specs`, affected files).
+   - If critical intel is missing, ask **at most 1 short round of 1–3 focused questions** (including the business vs. technical-detail question when unclear) — never ask for metadata the agent can infer (`type`, `tags`, `specs`, affected files).
    - **Quick-capture escape hatch:** If the user asks to just file it quickly (or skips answering), proceed immediately with `status: open` and record any unresolved questions under `## Notes & References`.
 4. **Generate unique ID and path:**
    - Use today's ISO date (`YYYY-MM-DD`) and generate 4 random lowercase alphanumeric characters:
@@ -62,7 +63,8 @@ Manage Git-native, single-file tickets under `specifications/tickets/` using chr
      - Other files: `[stacktrace.log](assets/<ticket-stem>/stacktrace.log)`
    - Put short logs, stack traces, or JSON snippets inline inside fenced code blocks.
    - **Never** embed base64 image data URIs inside Markdown files.
-6. **Draft & approval gate:** Follow `AGENTS.md` ("Confirm First") — present a concise draft (filename, frontmatter, summary, acceptance criteria, and any attachments to save) and write the file once approved (unless the user already explicitly approved writing it).
+6. **Unslop round:** Before presenting the draft, run an `unslop` pass (`balanced` level; use the `unslop` skill if available) over the ticket prose. Strip AI filler, hedging stacks, stock vocabulary, tricolon padding, and bullet-soup. Keep technical terms, file paths, errors, code blocks, and acceptance criteria exact. Never invent details to smooth the text; list anything unverified or unresolved under `## Notes & References`.
+7. **Draft & approval gate:** Follow `AGENTS.md` ("Confirm First") — present a concise draft (filename, frontmatter, summary, acceptance criteria, and any attachments to save) and write the file once approved (unless the user already explicitly approved writing it).
 
 ---
 
