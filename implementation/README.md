@@ -142,6 +142,13 @@ When Posters is started for the first time, it will populate its database with a
 * **Email**: `johndoe@example.com`
 * **Password**: `topsecret`
 
+### Backoffice
+
+The backoffice administration interface is available at [http://localhost:8088/backoffice/login](http://localhost:8088/backoffice/login). On first startup, if no admin users exist, Posters seeds a default `System Admin` account:
+
+* **Username**: `admin`
+* **Password**: `admin-2026!`
+
 ### Test Credit Cards
 
 Luhn-valid card numbers for demo and testing use. These are **not real credit cards** — they are standard test numbers that pass the Luhn checksum.
