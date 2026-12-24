@@ -4,6 +4,7 @@ import com.xceptance.posters.entity.Price;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import java.util.OptionalInt;
 
 import com.xceptance.posters.dto.CartDto;
 
@@ -158,21 +159,43 @@ public class CartController
 
     // ─── Update Quantity (HTMX) ─────────────────────────────────────────
 
+    /**
+     * Updates the quantity of a single cart line item and re-renders the cart body.
+     * An empty, non-numeric or out-of-range quantity leaves the cart untouched. The response then shows the
+     * quantity still stored in the cart, plus a localized message on the affected line. It is deliberately a
+     * regular 200 response, because the storefront configures HTMX not to swap in 4xx/5xx responses.
+     *
+     * @param locale        The storefront locale from the URL.
+     * @param cartProductId The ID of the cart line item to update.
+     * @param productCount  The raw quantity as entered by the shopper.
+     * @param session       The current HTTP session to look up the active CatalogCart.
+     * @param model         The model for the rendered fragment.
+     * @return the cart body fragment
+     */
     @PostMapping("/{locale}/updateProductCount")
     public String updateProductCount(@PathVariable("locale") final String locale,
                                      @RequestParam("cartProductId") final int cartProductId,
-                                     @RequestParam("productCount") final int productCount,
+                                     @RequestParam(value = "productCount", required = false) final String productCount,
                                      final HttpSession session,
                                      final Model model)
     {
         final CatalogCart cart = sessionService.getCart(session);
         final String currency = cartService.getCurrencyForLocale(locale);
 
+        final OptionalInt quantity = cartService.parseQuantity(productCount);
+        if (quantity.isEmpty())
+        {
+            model.addAttribute("quantityErrorItemId", cartProductId);
+            model.addAttribute("minQuantity", CartService.MIN_LINE_ITEM_QUANTITY);
+            model.addAttribute("maxQuantity", CartService.MAX_LINE_ITEM_QUANTITY);
+            return populateCartBodyModel(locale, cart, currency, model);
+        }
+
         for (final CartLineItem li : cart.getLineItems())
         {
             if (li.getId() != null && li.getId() == cartProductId)
             {
-                li.setQuantity(productCount);
+                li.setQuantity(quantity.getAsInt());
                 break;
             }
         }

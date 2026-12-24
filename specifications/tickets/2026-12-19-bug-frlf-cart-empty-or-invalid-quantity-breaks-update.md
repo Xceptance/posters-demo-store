@@ -2,7 +2,7 @@
 id: 2026-12-19-frlf
 type: bug
 area: business
-status: open
+status: done
 priority: high
 difficulty: easy
 created: 2026-12-19
@@ -20,11 +20,11 @@ On the storefront shopping cart page, editing an item's quantity triggers an imm
 
 ## Expected Behavior / Acceptance Criteria
 
-- [ ] **Actual vs. Expected:**
+- [x] **Actual vs. Expected:**
   - *Actual:* Clearing the quantity field or submitting non-positive/non-numeric quantities fails the update and leaves the cart UI in a broken or out-of-sync state.
   - *Expected:* Invalid, empty, zero, or negative quantity inputs never cause a server/UI failure—the cart either validates cleanly with a clear localized message and reverts/preserves the valid quantity, or treats `0` consistently (e.g., removing with confirmation or resetting to minimum `1`), matching sensible upper bounds.
-- [ ] **Browser & Server Parity:** Both client-side input UX and server-side validation handle empty/invalid/extreme quantities safely without crashes or negative cart totals.
-- [ ] **Verified by Tests:** Automated tests cover clearing the quantity field, `0`, negative numbers, non-numeric input, and large numbers.
+- [x] **Browser & Server Parity:** Both client-side input UX and server-side validation handle empty/invalid/extreme quantities safely without crashes or negative cart totals.
+- [x] **Verified by Tests:** Automated tests cover clearing the quantity field, `0`, negative numbers, non-numeric input, and large numbers.
 
 ## Attachments & Evidence
 

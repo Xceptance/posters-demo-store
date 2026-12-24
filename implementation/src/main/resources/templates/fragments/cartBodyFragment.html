@@ -70,6 +70,9 @@
                                     </button>
                                 </div>
                             </div>
+                            <div th:if="${cp.lineItemId == quantityErrorItemId}" class="text-danger small mt-2 cart-quantity-error" role="alert"
+                                 th:id="'qty-error-' + ${cp.lineItemId}"
+                                 th:text="#{errorCartQuantity(${minQuantity}, ${maxQuantity})}">Invalid quantity</div>
                         </li>
                     </ul>
                 </div>

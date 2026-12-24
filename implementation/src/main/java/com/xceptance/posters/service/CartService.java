@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.OptionalInt;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -26,6 +27,12 @@ import com.xceptance.posters.service.LocalizedTextService;
 
 @Service
 public class CartService {
+
+    /** Smallest quantity a cart line item can be set to. Items are removed via the separate remove action. */
+    public static final int MIN_LINE_ITEM_QUANTITY = 1;
+
+    /** Largest quantity a cart line item can be set to, matching the limit of the cart page's quantity field. */
+    public static final int MAX_LINE_ITEM_QUANTITY = 999;
 
     private final CatalogCartRepository cartRepository;
     private final CatalogProductRepository catalogProductRepository;
@@ -113,6 +120,33 @@ public class CartService {
         cartRepository.save(cart);
         
         return true;
+    }
+
+    /**
+     * Parses a quantity entered by a shopper for an existing cart line item.
+     *
+     * @param input The raw input, may be null or blank.
+     * @return the quantity, or empty if the input is not a whole number between {@link #MIN_LINE_ITEM_QUANTITY}
+     *         and {@link #MAX_LINE_ITEM_QUANTITY}
+     */
+    public OptionalInt parseQuantity(final String input)
+    {
+        if (input == null)
+        {
+            return OptionalInt.empty();
+        }
+
+        try
+        {
+            final int quantity = Integer.parseInt(input.trim());
+            return quantity >= MIN_LINE_ITEM_QUANTITY && quantity <= MAX_LINE_ITEM_QUANTITY
+                ? OptionalInt.of(quantity)
+                : OptionalInt.empty();
+        }
+        catch (final NumberFormatException e)
+        {
+            return OptionalInt.empty();
+        }
     }
 
     /**
